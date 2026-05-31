@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package secureface;
+
+message SyncPayload {
+  string idempotency_key = 1;
+  string nonce = 2;
+  repeated Event events = 3;
+  int64 timestamp = 4;
+}
+
+message Event {
+  string id = 1;
+  string type = 2;
+  bytes payload = 3; // JSON or binary
+  int64 timestamp = 4;
+  string previous_hash = 5;
+  string hash = 6;
+}
+
+message SyncResponse {
+  bool success = 1;
+  string message = 2;
+  repeated string acknowledged_ids = 3;
+  repeated string rejected_ids = 4;
+  string new_server_nonce = 5;
+}
